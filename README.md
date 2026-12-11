@@ -2,7 +2,7 @@
 
 Página web turística del municipio de El Dorado (Meta, Colombia), hecha para la **Alcaldía Municipal de El Dorado**. Muestra la información del municipio, sus sitios recreativos, hoteles y comercio local.
 
-Proyecto de Trabajo de Grado de la Tecnología en Desarrollo de Software (UNAD), desarrollado por **Edgar Santiago Fonseca Jiménez**.
+Desarrollado por **Edgar Santiago Fonseca Jiménez**.
 
 ## Páginas
 
