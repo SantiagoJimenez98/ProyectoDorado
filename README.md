@@ -2,7 +2,7 @@
 
 Página web turística del municipio de El Dorado (Meta, Colombia), hecha para la **Alcaldía Municipal de El Dorado**. Muestra la información del municipio, sus sitios recreativos, hoteles y comercio local.
 
-Desarrollado por **Edgar Santiago Fonseca Jiménez**.
+Proyecto de Trabajo de Grado de la Tecnología en Desarrollo de Software (UNAD), desarrollado por **Edgar Santiago Fonseca Jiménez**.
 
 ## Páginas
 
@@ -27,7 +27,7 @@ Las páginas de sitios, hoteles y comercio piden los datos a la API (`api/sitios
 ```
 ├── index.html, sitios.html, sitio.html, hoteles.html, comercio.html
 ├── estilos.css          estilos de todas las páginas (colores y fuentes al inicio)
-├── script.js            carrusel de fotos (lo usan todas las páginas)
+├── script.js            carrusel y visor de fotos (lo usan todas las páginas)
 ├── comandoSQL.sql       crea la base de datos y carga TODA la información
 ├── api/
 │   ├── conexion.php         conexión a MySQL y funciones comunes

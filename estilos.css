@@ -854,7 +854,95 @@ h2, h3 { font-family: var(--fuente-titulos); font-weight: 400; line-height: 1.05
 
 /* ---------- Accesibilidad: foco visible ---------- */
 a:focus-visible,
-button:focus-visible { outline: 3px solid var(--dorado); outline-offset: 3px; }
+button:focus-visible,
+[data-ampliable]:focus-visible { outline: 3px solid var(--dorado); outline-offset: 3px; }
+
+/* =========================================================
+   VISOR DE FOTOS (lo crea script.js)
+   Al tocar una foto se abre en pantalla completa sobre un fondo
+   oscuro. Las clases que usa:
+     .visor           la ventana completa (<dialog>)
+     .visor-marco     zona donde se ve la foto y se hacen los gestos
+     .visor-foto      la foto ampliada
+     .visor-boton     botones ✕ ❮ ❯
+     .visor-contador  "3 / 10"
+   ========================================================= */
+
+/* Las fotos que se pueden ampliar muestran una lupa con el mouse */
+[data-ampliable] { cursor: zoom-in; }
+
+/* Mientras el visor está abierto, la página de atrás no se desplaza */
+body:has(.visor[open]) { overflow: hidden; }
+
+.visor {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  border: 0;
+  background: rgba(12, 18, 13, .98);   /* verde casi negro */
+  color: var(--crema);
+  overflow: hidden;
+}
+.visor::backdrop { background: rgba(0, 0, 0, .6); }
+
+.visor-marco {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 56px 12px;        /* deja espacio arriba (✕) y abajo (contador) */
+  touch-action: none;        /* los gestos los maneja script.js, no el navegador */
+  user-select: none;
+}
+
+.visor-foto {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;       /* la foto se ve completa, sin recortes */
+  border-radius: 6px;
+  transition: transform .2s ease;
+  -webkit-user-drag: none;
+}
+.visor-ampliado .visor-marco { cursor: grab; }
+.visor-gesto .visor-foto { transition: none; }   /* sigue al dedo sin retraso */
+
+.visor-boton {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 251, 242, .16);
+  color: var(--crema);
+  font-size: 1.4rem;
+  cursor: pointer;
+}
+.visor-boton:hover { background: rgba(255, 251, 242, .3); }
+.visor-boton[hidden] { display: none; }      /* sin flechas si hay una sola foto */
+
+.visor-cerrar    { top: 12px; right: 12px; }
+.visor-anterior  { left: 12px;  top: 50%; transform: translateY(-50%); }
+.visor-siguiente { right: 12px; top: 50%; transform: translateY(-50%); }
+
+.visor-contador {
+  position: absolute;
+  bottom: 16px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: .95rem;
+  pointer-events: none;
+}
+
+/* En celular las flechas van abajo, a los lados del contador,
+   para no tapar la foto (se cambia de foto también deslizando) */
+@media (max-width: 560px) {
+  .visor-anterior,
+  .visor-siguiente { top: auto; bottom: 8px; transform: none; }
+}
 
 /* =========================================================
    RESPONSIVE: tablets y celulares
@@ -903,4 +991,5 @@ button:focus-visible { outline: 3px solid var(--dorado); outline-offset: 3px; }
 /* Respeta a quien desactiva las animaciones en su dispositivo */
 @media (prefers-reduced-motion: reduce) {
   html, .carrusel-pista { scroll-behavior: auto; }
+  .visor-foto { transition: none; }
 }

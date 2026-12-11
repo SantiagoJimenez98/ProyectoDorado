@@ -92,7 +92,7 @@
     </div>
   </footer>
 
-  <!-- script.js va PRIMERO: el código de abajo usa su función iniciarCarruseles(). -->
+  <!-- script.js va PRIMERO: el código de abajo usa su función prepararFotos(). -->
   <script src="script.js"></script>
   <script>
     const lista   = document.getElementById("lista-comercio");
@@ -162,6 +162,7 @@
           ).join("");
 
         lista.innerHTML = negocios.map(tarjetaNegocio).join("");
+        prepararFotos();   // las fotos de los negocios se pueden ampliar (script.js)
 
         filtros.addEventListener("click", (e) => {
           const boton = e.target.closest("button");
