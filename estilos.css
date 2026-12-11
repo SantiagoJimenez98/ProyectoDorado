@@ -984,7 +984,11 @@ body:has(.visor[open]) { overflow: hidden; }
   .carrusel-pista img { flex-basis: 180px; height: 135px; }       /* un poco más chicas en celular */
   .carrusel-boton { width: 36px; height: 36px; }
   .centros-grid { grid-template-columns: 1fr; }
-  .categorias img { height: 52px; }
+  /* Barra de categorías del inicio: los 3 íconos caben en una sola fila
+     (si se agrega un 4.º, revisar en 320 px que no quede uno solo abajo) */
+  .categorias { gap: 8px; padding: 14px 10px 10px; }
+  .categorias a { font-size: .95rem; }
+  .categorias img { height: 48px; }
   .tarjeta-verde { padding: 28px 22px; }
 }
 
