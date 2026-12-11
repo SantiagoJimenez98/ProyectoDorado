@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sitio recreativo - El Dorado, Meta</title>
   <meta name="description" content="Conoce este sitio recreativo de El Dorado, Meta: fotos, servicios, ubicación y contacto.">
-  <link rel="icon" href="imagenes/logo.png" type="image/x-icon">
+  <link rel="icon" href="imagenes/logo.png" type="image/png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -31,6 +31,11 @@
 
     <img class="encabezado-bandera" src="imagenes/banderaDorado.png" alt="Bandera de El Dorado, Meta">
   </header>
+
+  <!-- Botón para regresar al listado de sitios recreativos -->
+  <div class="contenedor barra-volver">
+    <a class="boton-volver" href="sitios.html">&larr; Volver</a>
+  </div>
 
   <!-- Esta plantilla está vacía: el script de abajo la llena con los datos del sitio elegido -->
   <main id="detalle"></main>
@@ -62,29 +67,29 @@
     </div>
 
     <div class="pie-creditos">
-      <p>Proyecto aplicado de Trabajo de Grado – Tecnología en Desarrollo de Software, UNAD</p>
-      <p>Edgar Santiago Fonseca Jimenez</p>
-      <p>© 2026 Todos los derechos reservados</p>
-      <p>Las imágenes y descripciones son de carácter informativo</p>
+      <p>© 2026 Alcaldía Municipal de El Dorado, Meta. Todos los derechos reservados.</p>
+      <p>Desarrollado por Edgar Santiago Fonseca Jiménez.</p>
+      <p>Algunas fotografías fueron retocadas digitalmente con ayuda de inteligencia artificial (luz, color y nitidez); los lugares que muestran son reales. Las ilustraciones de los sitios recreativos fueron generadas con inteligencia artificial.</p>
+      <p>La información de contacto y servicios puede cambiar; confírmala con cada establecimiento.</p>
     </div>
   </footer>
 
-  <!-- Primero los datos, luego el código que los usa, luego el comportamiento general -->
-  <script src="datos.js"></script>
+  <!-- script.js va PRIMERO: el código de abajo usa su función iniciarCarruseles(). -->
+  <script src="script.js"></script>
   <script>
-    // La dirección es sitio.html?id=tres-guaduas  ->  aquí leemos "tres-guaduas"
     const id = new URLSearchParams(location.search).get("id");
-    // find busca en datos.js el sitio cuyo id coincide
-    const s = sitios.find(x => x.id === id);
     const detalle = document.getElementById("detalle");
 
-    if (!s) {
+    function mostrarMensaje(titulo, texto) {
       detalle.innerHTML = `
         <section class="contenedor sitio-bloque">
-          <h2 class="titulo-cafe">No encontramos ese sitio</h2>
-          <p class="sitio-descripcion"><a href="sitios.html">Volver a los sitios recreativos</a></p>
+          <h2 class="titulo-cafe">${titulo}</h2>
+          <p class="sitio-descripcion">${texto} <a href="sitios.html">Volver a los sitios recreativos</a></p>
         </section>`;
-    } else {
+    }
+
+    // Dibuja la página con los datos de un sitio
+    function pintar(s) {
       document.title = `${s.nombre} - El Dorado, Meta`;
       const wa = s.whatsapp || [];
 
@@ -141,7 +146,7 @@
           <p class="sitio-ubicacion-texto">${s.ubicacion}</p>
         </section>
 
-        <!-- CONTACTO: solo aparece lo que el sitio tenga en datos.js -->
+        <!-- CONTACTO: solo aparece lo que el sitio tenga en la base de datos -->
         <section class="contenedor sitio-contacto">
           ${wa.length ? `
             <div class="contacto-item">
@@ -158,14 +163,37 @@
               <a href="${s.facebook}" target="_blank" rel="noopener"><img src="imagenes/iconosRedes/facebook.png" alt="Facebook"></a>
               <a href="${s.facebook}" target="_blank" rel="noopener">Facebook</a>
             </div>` : ""}
-            ${s.tiktok ? `
+          ${s.tiktok ? `
             <div class="contacto-item">
               <a href="https://www.tiktok.com/@${s.tiktok}" target="_blank" rel="noopener"><img src="imagenes/iconosRedes/tiktok.png" alt="TikTok"></a>
               <a href="https://www.tiktok.com/@${s.tiktok}" target="_blank" rel="noopener">@${s.tiktok}</a>
             </div>` : ""}
         </section>`;
+
+      // Los carruseles se acaban de crear: ahora sí se activan sus botones
+      iniciarCarruseles();
     }
+
+    // Pide el sitio a la API
+    async function cargar() {
+      if (!id) {
+        mostrarMensaje("No encontramos ese sitio", "");
+        return;
+      }
+      try {
+        const res = await fetch("api/sitios.php?id=" + encodeURIComponent(id));
+        if (res.status === 404) {
+          mostrarMensaje("No encontramos ese sitio", "");
+          return;
+        }
+        if (!res.ok) throw new Error("Respuesta " + res.status);
+        pintar(await res.json());
+      } catch (e) {
+        mostrarMensaje("No pudimos cargar el sitio", "Intenta de nuevo más tarde.");
+      }
+    }
+
+    cargar();
   </script>
-  <script src="script.js"></script>
 </body>
 </html>

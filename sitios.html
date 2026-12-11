@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sitios recreativos - El Dorado, Meta</title>
   <meta name="description" content="Los mejores balnearios y sitios recreativos de El Dorado, Meta.">
+  <link rel="icon" href="imagenes/logo.png" type="image/png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -33,7 +34,7 @@
 
   <main>
 
-    <!-- ===== INTRO: título + 2 íconos (reutiliza los íconos del index) ===== -->
+    <!-- ===== INTRO: título + 2 íconos ===== -->
     <section class="intro-banda">
       <div class="intro-seccion contenedor">
         <img class="intro-icono" src="imagenes/iconosHead/iconoPiscina.png" alt="">
@@ -46,61 +47,54 @@
     </section>
 
     <!-- ===== TARJETAS DE SITIOS =====
-         Se generan solas desde datos.js (ver script al final). Para agregar
-         un séptimo sitio, no se toca este HTML: se agrega el bloque en
-         datos.js y aquí aparece automáticamente. -->
+         Se generan solas con los datos de la base de datos (api/sitios.php,
+         ver script al final). Para agregar un sitio nuevo no se toca este
+         HTML: se registra en la base de datos y aquí aparece automáticamente. -->
     <section class="contenedor">
       <div class="tarjetas-sitios" id="lista-sitios"></div>
     </section>
 
     <!-- ===== LUGARES QUE DEBES CONOCER =====
          Estos 3 no tienen ficha propia (no abren una pantalla de detalle),
-         así que van escritos directo aquí en vez de en datos.js. -->
+         así que van escritos directo aquí en vez de en la base de datos. -->
     <section class="lugares contenedor">
       <h2 class="titulo-cafe">¡Lugares que debes conocer!</h2>
 
-      <div class="carrusel">
-    
+      <!-- Tarjetas fijas (no es carrusel): se acomodan solas según el ancho de la pantalla -->
+      <div class="lugares-grid">
+        <article class="tarjeta-lugar">
+          <img src="imagenes/lugares/glamping.jpeg" alt="Glamping Disan">
+          <h3>Glamping Disan</h3>
+          <p><strong>Hospedaje Campestre</strong></p>
+          <p>Ofrece una variedad de <strong>servicios</strong>:</p>
+          <ul>
+            <li>Cama Queen</li>
+            <li>Jacuzzi Privado</li>
+            <li>Malla Catamarán</li>
+            <li>Smart TV + Wi-Fi</li>
+          </ul>
+          <p><strong>Ubicación:</strong> Junto al Mirador de Pipolin (1 minuto del casco urbano)</p>
+          <p class="tarjeta-lugar-contacto">Contacto: 3222450749</p>
+        </article>
 
-        <div class="carrusel-pista">
-          <article class="tarjeta-lugar">
-            <img src="imagenes/lugares/miRanchito2.jpeg" alt="Mi Ranchito">
-            <h3>Mi Ranchito</h3>
-            <p><strong>Centro Turístico</strong></p>
-            <p>Ofrece una variedad de <strong>atracciones</strong>:</p>
-            <ul>
-              <li>Cancha de voleibol</li>
-              <li>Cancha de futbol</li>
-              <li>Piscina y Cabañas</li>
-              <li>Zona de camping</li>
-              <li>Gimnasio</li>
-            </ul>
-            <p class="tarjeta-lugar-contacto">Contacto: 300387690</p>
-          </article>
+        <article class="tarjeta-lugar">
+          <img src="imagenes/lugares/monteDorado.jpeg" alt="Mirador Piedemonte Dorado">
+          <span class="credito-imagen">Instagram: @piedemontedorado</span>
+          <h3>Mirador<br>Piedemonte Dorado</h3>
+          <p><strong>Vista panorámica:</strong> Disfruta de los paisajes de los Llanos Orientales.</p>
+          <p><strong>Observación de aves:</strong> Conoce y disfruta la diversidad de aves locales.</p>
+          <p><strong>Gastronomía:</strong> Saborea los platos tradicionales del Meta.</p>
+          <p class="tarjeta-lugar-contacto">Contacto: 3105725845</p>
+          <p class="tarjeta-lugar-contacto">Instagram: @piedemontedorado</p>
+        </article>
 
-          <article class="tarjeta-lugar">
-            <img src="imagenes/lugares/monteDorado.jpeg" alt="Mirador Piedemonte Dorado">
-            <span class="credito-imagen">Instagram: @piedemontedorado</span>
-            <h3>Mirador<br>Piedemonte Dorado</h3>
-            <p><strong>Vista panorámica:</strong> disfruta de los paisajes de los Llanos Orientales.</p>
-            <p><strong>Observación de aves:</strong> conoce y disfruta la diversidad de aves locales.</p>
-            <p><strong>Gastronomía:</strong> saborea los platos tradicionales del Meta.</p>
-            <p class="tarjeta-lugar-contacto">Contacto: 3105725845</p>
-            <p class="tarjeta-lugar-contacto">Instagram: @piedemontedorado</p>
-          </article>
-
-          <article class="tarjeta-lugar">
-            <img src="imagenes/lugares/laBandera3.png" alt="Mirador La Bandera">
-            <span class="credito-imagen"> Fuente: <a href="https://maps.app.goo.gl/AzFAHNLbCzXXDF528" target="_blank" rel="noopener noreferrer">Google Maps</a>      
-            </span>
-            <h3>Mirador<br>La Bandera</h3>
-            <p>Homenaje a la construcción de paz de nuestro municipio.</p>
-            <p class="tarjeta-lugar-contacto">Vereda San Pedro, a 6 km de la cabecera municipal, por la vía a la vereda Caño Leche</p>
-            
-          </article>
-        </div>
-
-        
+        <article class="tarjeta-lugar">
+          <img src="imagenes/lugares/elizabeth.jpeg" alt="Mirador Elizabeth">
+          <h3>Mirador<br>Elizabeth</h3>
+          <p>Con una vista panorámica privilegiada y un ambiente lleno de color y paz, el Mirador Elizabeth es el lugar ideal para hacer una pausa. Disfruta de refrescantes bebidas mientras contemplas el horizonte en buena compañía.</p>
+          <p class="tarjeta-lugar-contacto">Vereda Caño Leche, arriba del Centro Recreacional El Morro</p>
+          <p class="tarjeta-lugar-contacto">Contacto: 3146440328</p>
+        </article>
       </div>
     </section>
 
@@ -162,23 +156,33 @@
     </div>
 
     <div class="pie-creditos">
-      <p>Proyecto aplicado de Trabajo de Grado – Tecnología en Desarrollo de Software, UNAD</p>
-      <p>Edgar Santiago Fonseca Jimenez</p>
-      <p>© 2026 Todos los derechos reservados</p>
-      <p>Las imágenes y descripciones son de carácter informativo</p>
+      <p>© 2026 Alcaldía Municipal de El Dorado, Meta. Todos los derechos reservados.</p>
+      <p>Desarrollado por Edgar Santiago Fonseca Jiménez.</p>
+      <p>Algunas fotografías fueron retocadas digitalmente con ayuda de inteligencia artificial (luz, color y nitidez); los lugares que muestran son reales. Las ilustraciones de los sitios recreativos fueron generadas con inteligencia artificial.</p>
+      <p>La información de contacto y servicios puede cambiar; confírmala con cada establecimiento.</p>
     </div>
   </footer>
 
-  <!-- Primero los datos, luego el código que los usa, luego el comportamiento general -->
-  <script src="datos.js"></script>
-  <script>
-    // Genera las 6 tarjetas de sitios a partir de datos.js
-    document.getElementById("lista-sitios").innerHTML = sitios.map(s => `
-      <a class="tarjeta-sitio" href="sitio.html?id=${s.id}">
-        <h3>${s.nombreCorto}</h3>
-        <img src="imagenes/tarjetas/${s.id}.png" alt="${s.nombre}">
-      </a>`).join("");
-  </script>
+  <!-- script.js va PRIMERO: el código de abajo usa su función iniciarCarruseles(). -->
   <script src="script.js"></script>
+  <script>
+    const lista = document.getElementById("lista-sitios");
+
+    fetch("api/sitios.php")
+      .then(res => {
+        if (!res.ok) throw new Error("Respuesta " + res.status);
+        return res.json();
+      })
+      .then(sitios => {
+        lista.innerHTML = sitios.map(s => `
+          <a class="tarjeta-sitio" href="sitio.html?id=${s.id}">
+            <h3>${s.nombreCorto}</h3>
+            <img src="imagenes/tarjetas/${s.id}.png" alt="${s.nombre}">
+          </a>`).join("");
+      })
+      .catch(() => {
+        lista.innerHTML = `<p class="sitio-descripcion">No pudimos cargar los sitios en este momento. Intenta de nuevo más tarde.</p>`;
+      });
+  </script>
 </body>
 </html>

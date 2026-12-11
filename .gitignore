@@ -1,0 +1,32 @@
+# ==========================================================
+#  .gitignore - archivos que Git NUNCA debe subir a GitHub
+# ==========================================================
+
+# Configuración real de la base de datos (usuario y clave).
+# La plantilla api/config.ejemplo.php SÍ se sube.
+api/config.php
+
+# Respaldos de la base de datos (pueden traer datos privados)
+*.sql
+*.sql.gz
+# ...excepto el script del proyecto: solo trae la información pública de la página
+!comandoSQL.sql
+
+# Copia de las imágenes originales (sin comprimir). Solo se guarda en el computador.
+respaldo_imagenes/
+
+# Documentos de trabajo (plantillas de Excel, requerimientos, notas). Solo en el computador.
+documentos/
+
+# Registros de errores
+*.log
+
+# Archivos temporales de Word y Excel (aparecen mientras el archivo está abierto)
+~$*
+
+# Archivos que crean Windows, Mac y los editores
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/

@@ -5,20 +5,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>El Dorado, Meta | Turismo</title>
   <meta name="description" content="Portal de turismo de El Dorado, Meta: sitios recreativos, hoteles, comercio y naturaleza.">
-  <link rel="icon" href="imagenes/logo.png" type="image/x-icon">
-  <!-- Fuentes de Google -->
+  <link rel="icon" href="imagenes/logo.png" type="image/png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Dancing+Script:wght@500&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="estilos.css">
 </head>
 <body id="inicio">
 
-  <!-- ===== ENCABEZADO ===== -->
+  <!-- ===== ENCABEZADO (igual que en todas las páginas) =====
+       En el inicio "EL DORADO" es el título principal de la página (h1);
+       en las demás páginas es un párrafo, porque allá el h1 es el de la banda verde. -->
   <header class="encabezado">
     <img class="encabezado-logo" src="imagenes/logo.png" alt="Logo de El Dorado, Municipio de Paz">
 
     <div class="encabezado-centro">
-      <p class="titulo-sitio">EL DORADO</p>
+      <h1 class="titulo-sitio">EL DORADO</h1>
       <nav class="menu" aria-label="Navegación principal">
         <a href="index.html">Inicio</a>
         <a href="sitios.html">Sitios recreativos</a>
@@ -34,26 +38,27 @@
 
     <!-- ===== PORTADA ===== -->
     <section class="hero">
-      <img src="imagenes/hero2.jpeg" alt="Plaza centralde El Dorado">
+      <img src="imagenes/hero2.jpeg" alt="Plaza central de El Dorado">
       <p class="hero-frase">Plaza Luis Guillermo Bedoya</p>
     </section>
 
-    <!-- Barra de categorías (cambia los enlaces cuando existan esas páginas) -->
+    <!-- Barra de categorías: cada ícono lleva a su página.
+         Los íconos tienen alt="" porque el texto de abajo ya dice qué son. -->
     <section class="categorias" aria-label="Qué encontrarás">
       <a href="sitios.html">
-        <img src="imagenes/iconosIndex/iconoPiscina.png" alt="Ícono de piscina">
+        <img src="imagenes/iconosIndex/iconoPiscina.png" alt="">
         <span>Piscinas</span>
       </a>
       <a href="hoteles.html">
-        <img src="imagenes/iconosIndex/iconoHotel.png" alt="Ícono de hoteles">
+        <img src="imagenes/iconosIndex/iconoHotel.png" alt="">
         <span>Hoteles</span>
       </a>
       <a href="sitios.html">
-        <img src="imagenes/iconosIndex/iconoNaturaleza.png" alt="Ícono de naturaleza">
+        <img src="imagenes/iconosIndex/iconoNaturaleza.png" alt="">
         <span>Naturaleza</span>
       </a>
       <a href="sitios.html">
-        <img src="imagenes/iconosIndex/iconoCalma.png" alt="Ícono de desconexión">
+        <img src="imagenes/iconosIndex/iconoCalma.png" alt="">
         <span>Desconexión</span>
       </a>
     </section>
@@ -89,10 +94,14 @@
       <p class="tarjeta-verde tarjeta-centrada">Es un municipio colombiano situado en el sector noroccidental del departamento del Meta, localizado en la cuenca alta del río Ariari. Colinda con los municipios de Cubarral y El Castillo.</p>
 
       <div class="ubicacion-grid">
-         <iframe class="mapa-google" src="https://www.google.com/maps?q=3.73924,-73.83489&z=13&output=embed" loading="lazy" title="Ubicación de El Dorado, Meta"></iframe>
+        <iframe class="mapa-google" src="https://www.google.com/maps?q=3.73924,-73.83489&z=13&output=embed" loading="lazy" title="Ubicación de El Dorado, Meta"></iframe>
 
-         <img class="mapa-localizacion" src="imagenes/mapas/ubicacionMeta.png" alt="Ubicación de El Dorado dentro del departamento del Meta">
-         <figcaption>Fuente: Wikipedia</figcaption>
+        <!-- La imagen y su "Fuente" van juntas dentro de <figure>:
+             así la grilla las trata como UNA sola columna. No quitar el <figure>. -->
+        <figure class="figura-localizacion">
+          <img class="mapa-localizacion" src="imagenes/mapas/ubicacionMeta.png" alt="Ubicación de El Dorado dentro del departamento del Meta">
+          <figcaption>Fuente: Wikipedia</figcaption>
+        </figure>
       </div>
     </section>
 
@@ -113,10 +122,9 @@
           <img src="imagenes/postales1/postal7.jpeg" alt="Postal de El Dorado 7" loading="lazy">
           <img src="imagenes/postales1/postal8.jpeg" alt="Postal de El Dorado 8" loading="lazy">
           <img src="imagenes/postales1/postal9.jpeg" alt="Postal de El Dorado 9" loading="lazy">
-          <img src="imagenes/postales1/postal10.jpeg" alt="Postal de El Dorado 10" loading="lazy">  
+          <img src="imagenes/postales1/postal10.jpeg" alt="Postal de El Dorado 10" loading="lazy">
           <img src="imagenes/postales1/postal11.jpeg" alt="Postal de El Dorado 11" loading="lazy">
           <img src="imagenes/postales1/postal12.jpeg" alt="Postal de El Dorado 12" loading="lazy">
-           
         </div>
 
         <button class="carrusel-boton carrusel-siguiente" aria-label="Foto siguiente">&#10095;</button>
@@ -213,10 +221,10 @@
     </div>
 
     <div class="pie-creditos">
-      <p>Proyecto aplicado de Trabajo de Grado – Tecnología en Desarrollo de Software, UNAD</p>
-      <p>Edgar Santiago Fonseca Jimenez</p>
-      <p>© 2026 Todos los derechos reservados</p>
-      <p>Las imágenes y descripciones son de carácter informativo</p>
+      <p>© 2026 Alcaldía Municipal de El Dorado, Meta. Todos los derechos reservados.</p>
+      <p>Desarrollado por Edgar Santiago Fonseca Jiménez.</p>
+      <p>Algunas fotografías fueron retocadas digitalmente con ayuda de inteligencia artificial (luz, color y nitidez); los lugares que muestran son reales. Las ilustraciones de los sitios recreativos fueron generadas con inteligencia artificial.</p>
+      <p>La información de contacto y servicios puede cambiar; confírmala con cada establecimiento.</p>
     </div>
   </footer>
 

@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Hoteles - El Dorado, Meta</title>
   <meta name="description" content="Dónde hospedarte en El Dorado, Meta: los mejores hoteles disponibles.">
+  <link rel="icon" href="imagenes/logo.png" type="image/png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -46,8 +47,9 @@
     </section>
 
     <!-- ===== HOTELES =====
-         Se generan solos desde hoteles.js. Para agregar uno nuevo, no se
-         toca este HTML: se agrega el bloque en hoteles.js. -->
+         Se generan solos con los datos de la base de datos (api/hoteles.php).
+         Para agregar uno nuevo no se toca este HTML: se registra en la
+         base de datos. -->
     <section class="contenedor" id="lista-hoteles"></section>
 
   </main>
@@ -79,42 +81,54 @@
     </div>
 
     <div class="pie-creditos">
-      <p>Proyecto aplicado de Trabajo de Grado – Tecnología en Desarrollo de Software, UNAD</p>
-      <p>Edgar Santiago Fonseca Jimenez</p>
-      <p>© 2026 Todos los derechos reservados</p>
-      <p>Las imágenes y descripciones son de carácter informativo</p>
+      <p>© 2026 Alcaldía Municipal de El Dorado, Meta. Todos los derechos reservados.</p>
+      <p>Desarrollado por Edgar Santiago Fonseca Jiménez.</p>
+      <p>Algunas fotografías fueron retocadas digitalmente con ayuda de inteligencia artificial (luz, color y nitidez); los lugares que muestran son reales. Las ilustraciones de los sitios recreativos fueron generadas con inteligencia artificial.</p>
+      <p>La información de contacto y servicios puede cambiar; confírmala con cada establecimiento.</p>
     </div>
   </footer>
 
-  <!-- Primero los datos, luego el código que los usa, luego el comportamiento general -->
-  <script src="hoteles.js"></script>
-  <script>
-    // Genera un bloque por hotel, con su foto, descripción y mapa.
-    // index > 0 agrega una línea dorada ANTES del hotel (no antes del primero).
-    document.getElementById("lista-hoteles").innerHTML = hoteles.map((h, index) => `
-      ${index > 0 ? '<hr class="linea-dorada-hoteles">' : ""}
-      <article class="hotel">
-        <h2 class="hotel-nombre">${h.nombre}</h2>
-        <!-- Galería: usa el mismo carrusel de siempre (script.js lo activa solo).
-             Un <img> por cada nombre en h.fotos; i + 1 numera las fotos para el alt. -->
-        <div class="carrusel carrusel-hotel">
-          <button class="carrusel-boton carrusel-anterior" aria-label="Foto anterior">&#10094;</button>
-          <div class="carrusel-pista">
-            ${h.fotos.map((foto, i) => `<img src="imagenes/hoteles/${h.carpeta}/${foto}" alt="${h.nombre}, foto ${i + 1}" loading="lazy">`).join("")}
-          </div>
-          <button class="carrusel-boton carrusel-siguiente" aria-label="Foto siguiente">&#10095;</button>
-        </div>
-        <div class="hotel-grid">
-          <div class="hotel-descripcion">
-            <h3>Descripción</h3>
-            <p>${h.descripcion}</p>
-          </div>
-          <div class="hotel-ubicacion">
-            <iframe class="mapa-google" src="https://www.google.com/maps?q=${encodeURIComponent(h.mapaQuery)}&z=15&output=embed" loading="lazy" title="Ubicación de ${h.nombre}"></iframe>
-          </div>
-        </div>
-      </article>`).join("");
-  </script>
+  <!-- script.js va PRIMERO: el código de abajo usa su función iniciarCarruseles(). -->
   <script src="script.js"></script>
+  <script>
+    const lista = document.getElementById("lista-hoteles");
+
+    fetch("api/hoteles.php")
+      .then(res => {
+        if (!res.ok) throw new Error("Respuesta " + res.status);
+        return res.json();
+      })
+      .then(hoteles => {
+        lista.innerHTML = hoteles.map((h, index) => `
+          ${index > 0 ? '<hr class="linea-dorada-hoteles">' : ""}
+          <article class="hotel">
+            <h2 class="hotel-nombre">${h.nombre}</h2>
+            <div class="carrusel carrusel-hotel">
+              <button class="carrusel-boton carrusel-anterior" aria-label="Foto anterior">&#10094;</button>
+              <div class="carrusel-pista">
+                ${h.fotos.map((foto, i) => `<img src="imagenes/hoteles/${h.carpeta}/${foto}" alt="${h.nombre}, foto ${i + 1}" loading="lazy">`).join("")}
+              </div>
+              <button class="carrusel-boton carrusel-siguiente" aria-label="Foto siguiente">&#10095;</button>
+            </div>
+            <div class="hotel-grid">
+              <div class="hotel-descripcion">
+                <h3>Descripción</h3>
+                <p>${h.descripcion}</p>
+                ${h.telefonos.length ? `<p class="hotel-dato"><strong>Contacto:</strong> ${h.telefonos.join(" - ")}</p>` : ""}
+                ${h.direccion ? `<p class="hotel-dato"><strong>Dirección:</strong> ${h.direccion}</p>` : ""}
+              </div>
+              <div class="hotel-ubicacion">
+                <iframe class="mapa-google" src="https://www.google.com/maps?q=${encodeURIComponent(h.mapaQuery)}&z=15&output=embed" loading="lazy" title="Ubicación de ${h.nombre}"></iframe>
+              </div>
+            </div>
+          </article>`).join("");
+
+        // Los carruseles se acaban de crear: ahora sí se activan sus botones
+        iniciarCarruseles();
+      })
+      .catch(() => {
+        lista.innerHTML = `<p class="sitio-descripcion">No pudimos cargar los hoteles en este momento. Intenta de nuevo más tarde.</p>`;
+      });
+  </script>
 </body>
 </html>

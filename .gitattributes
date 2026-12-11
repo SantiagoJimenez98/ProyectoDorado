@@ -1,0 +1,10 @@
+# Git guarda todos los archivos de texto con el mismo fin de línea (LF),
+# sin importar si se editaron en Windows, Mac o Linux.
+* text=auto
+
+# Estos nunca se tratan como texto
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.xlsx binary
+*.docx binary

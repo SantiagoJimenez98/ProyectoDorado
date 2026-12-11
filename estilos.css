@@ -173,14 +173,14 @@ h2, h3 { font-family: var(--fuente-titulos); font-weight: 400; line-height: 1.05
   border-radius: 18px;
   box-shadow: 0 2px 10px rgba(0, 0, 0, .15);
 }
-.mapa figcaption {
-  font-size: 0.85rem;   /* Texto un poco más pequeño */
-  color: #666;          /* Gris suave para que no compita con el contenido principal */
-  font-style: italic;   /* Opcional: en cursiva */
-  margin-top: 8px;      /* Espacio entre la imagen y la nota */
+/* Nota pequeña debajo de una imagen ("MAPA DE EL DORADO", "Fuente: Wikipedia") */
+.mapa figcaption,
+.figura-localizacion figcaption {
+  font-size: .85rem;
+  color: #666;          /* gris suave: no compite con el contenido */
+  font-style: italic;
+  margin-top: 8px;
 }
-
-
 
 /* Tarjeta verde (Historia y Ubicación) */
 .tarjeta-verde {
@@ -224,9 +224,14 @@ h2, h3 { font-family: var(--fuente-titulos); font-weight: 400; line-height: 1.05
   border-radius: 14px;
   background: #e8efe6;
 }
+.figura-localizacion {           /* caja de la imagen + su "Fuente" */
+  display: flex;
+  flex-direction: column;
+}
 .mapa-localizacion {
   width: 100%;
-  height: 100%;
+  flex: 1;                        /* la imagen ocupa el alto disponible y la nota queda justo debajo */
+  min-height: 0;
   object-fit: cover;
   border-radius: 14px;
 }
@@ -283,17 +288,6 @@ h2, h3 { font-family: var(--fuente-titulos); font-weight: 400; line-height: 1.05
   padding: 50px 0 24px;
   flex-wrap: wrap;
 }
-/* Línea que separa el título de la sección de las tarjetas.
-   Más gruesa que .linea-dorada y con más espacio debajo. */
-.divisor-seccion {
-  width: min(700px, 85%);
-  height: 4px;
-  margin: 28px auto 64px;   /* arriba 28px, abajo 64px (antes de las tarjetas) */
-  border: 0;
-  border-radius: 2px;
-  background: var(--dorado);
-}
-
 .intro-icono {
   width: 110px;
   height: 110px;
@@ -366,13 +360,13 @@ h2, h3 { font-family: var(--fuente-titulos); font-weight: 400; line-height: 1.05
   /* sin "background": así se ve el verde de la tarjeta detrás de la figura */
 }
 
-/* ---------- Lugares que debes conocer (carrusel con más contenido) ---------- */
-.lugares.contenedor {
+/* ---------- Lugares que debes conocer (tarjetas fijas en sitios.html) ---------- */
+.lugares { padding-bottom: 20px; }
+.lugares-grid {
   display: flex;
-  justify-content: center; /* Centra las tarjetas horizontalmente */
-  align-items: center;    /* Centra verticalmente si es necesario */
-  flex-wrap: wrap;        /* Permite que las tarjetas bajen si no caben en una sola línea */
-  gap: 30px;              /* Espacio de separación entre tarjeta y tarjeta */
+  flex-wrap: wrap;          /* si no caben en una fila, bajan a la siguiente */
+  justify-content: center;  /* y quedan centradas, también la que quede sola */
+  gap: 30px;
 }
 .titulo-cafe {
   color: var(--cafe);
@@ -382,8 +376,7 @@ h2, h3 { font-family: var(--fuente-titulos); font-weight: 400; line-height: 1.05
   margin-bottom: 30px;
 }
 .tarjeta-lugar {
-  flex: 0 0 300px;
-  scroll-snap-align: start;
+  flex: 0 1 300px;          /* 300px de ancho; en celular se encoge si no cabe */
 }
 .tarjeta-lugar img {
   width: 100%;
@@ -392,13 +385,13 @@ h2, h3 { font-family: var(--fuente-titulos); font-weight: 400; line-height: 1.05
   border-radius: 12px;
   margin-bottom: 30px;
 }
+/* Crédito de la foto (letra pequeña y gris, justo debajo de la imagen) */
 .tarjeta-lugar .credito-imagen {
-  font-size: 11px;       /* Letra bien pequeña */
-  color: #777777;        /* Un color gris suave para que no destaque demasiado */
-  display: block;        /* Hace que ocupe su propia línea debajo de la imagen */
-  margin-top: -20px;     /* Opcional: acerca el texto si el margen de la imagen es muy grande */
-  margin-bottom: 15px;   /* Espacio antes de que empiece el título de la tarjeta */
-  text-align: center;    /* Centrado (o quítalo si prefieres que esté alineado a un lado) */
+  display: block;
+  font-size: 11px;
+  color: #777;
+  text-align: center;
+  margin: -20px 0 15px;  /* sube para quedar pegado a la foto */
 }
 .tarjeta-lugar h3 {
   font-family: var(--fuente-titulos);
@@ -412,6 +405,7 @@ h2, h3 { font-family: var(--fuente-titulos); font-weight: 400; line-height: 1.05
 .tarjeta-lugar p {
   font-size: .92rem;
   margin-bottom: 6px;
+  text-align: center;
 }
 .tarjeta-lugar ul {
   padding-left: 20px;
@@ -487,15 +481,16 @@ h2, h3 { font-family: var(--fuente-titulos); font-weight: 400; line-height: 1.05
   border-radius: 14px;
   padding: 24px 26px;
 }
-.hotel-descripcion h3,
-.hotel-ubicacion h3 {
+.hotel-descripcion h3 {
   text-transform: uppercase;
   text-align: center;
   margin-bottom: 12px;
   font-family: var(--fuente-titulos);
   font-size: 1.4rem;
+  color: var(--amarillo);
 }
-.hotel-descripcion h3 { color: var(--amarillo); }
+.hotel-descripcion p + .hotel-dato { margin-top: 1.2em; }             /* espacio entre la descripción y el contacto */
+.hotel-descripcion .hotel-dato + .hotel-dato { margin-top: 0; }       /* contacto y dirección, uno bajo el otro */
 .hotel-ubicacion .mapa-google { height: 100%; min-height: 220px; }
 
 .linea-dorada-hoteles {
@@ -505,73 +500,105 @@ h2, h3 { font-family: var(--fuente-titulos); font-weight: 400; line-height: 1.05
   border-top: 2px solid var(--dorado);
 }
 
-/* ---------- Comercio ---------- */
+/* ---------- Comercio ----------
+   Botones de filtro arriba y tarjetas compactas en cuadrícula:
+   1 columna en celular, 2 en tablet y 3 en computador. ---------- */
+.comercio { padding-bottom: 40px; }
+
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin: 10px 0 36px;
+}
+.filtros button {
+  font-family: var(--fuente-texto);
+  font-size: .95rem;
+  font-weight: 600;
+  padding: 9px 18px;
+  border: 2px solid var(--dorado);
+  border-radius: 999px;          /* forma de píldora */
+  background: var(--crema);
+  color: var(--verde);
+  cursor: pointer;
+  transition: background .2s, color .2s;
+}
+.filtros button:hover { background: #F3E6CC; }
+.filtros button[aria-pressed="true"] {   /* el botón elegido */
+  background: var(--verde);
+  border-color: var(--verde);
+  color: #fff;
+}
+
+.comercio-grid {
+  display: grid;
+  grid-template-columns: 1fr;    /* celular: 1 columna */
+  gap: 26px;
+}
+@media (min-width: 640px) {
+  .comercio-grid { grid-template-columns: repeat(2, 1fr); }   /* tablet: 2 */
+}
+@media (min-width: 1000px) {
+  .comercio-grid { grid-template-columns: repeat(3, 1fr); }   /* computador: 3 */
+}
+
 .negocio {
   display: flex;
-  align-items: center;
-  gap: 28px;
-  margin-bottom: 30px;
-  flex-wrap: wrap;
-}
-.negocio:nth-child(even) {
-  flex-direction: row-reverse;
-}
-.negocio-imagen {
-  flex: 1 1 320px;
-}
-.negocio-imagen img {
-  width: 100%;
-  aspect-ratio: 4 / 3;     /* proporción de una foto normal de celular: más alta que antes */
-  object-fit: cover;        /* llena todo el recuadro, sin espacios vacíos a los lados */
-  object-position: center;  /* qué parte se conserva al recortar (ver nota abajo) */
-  border-radius: 14px;
-}
-.negocio-texto {
-  flex: 1 1 320px;
+  flex-direction: column;
   background: var(--verde);
   color: #fff;
   border-radius: 14px;
-  padding: 26px 30px;
+  overflow: hidden;              /* la foto respeta las esquinas redondeadas */
+}
+.negocio[hidden] { display: none; }   /* así el filtro puede ocultar tarjetas */
+
+.negocio-imagen img {
+  width: 100%;
+  aspect-ratio: 4 / 3;           /* proporción de una foto normal de celular */
+  object-fit: cover;             /* llena todo el recuadro, sin espacios vacíos */
+  object-position: center;
+}
+.negocio-texto {
+  flex: 1;                       /* todas las tarjetas de una fila igual de altas */
+  display: flex;
+  flex-direction: column;
+  padding: 18px 22px 22px;
+}
+.negocio-categoria {
+  text-align: center;
+  font-size: .75rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: #E8C37A;
+  margin-bottom: 2px;
 }
 .negocio-texto h3 {
   text-align: center;
   color: var(--dorado);
   text-transform: uppercase;
   font-family: var(--fuente-titulos);
-  font-size: 1.6rem;
+  font-size: 1.45rem;
+  line-height: 1.15;
   margin-bottom: 10px;
-  
 }
 .negocio-direccion {
-  margin-top: 14px;
+  margin-top: auto;              /* la dirección siempre queda abajo de la tarjeta */
+  padding-top: 14px;
   font-weight: 700;
   color: var(--amarillo);
 }
-
-/* Pantallas medianas y grandes: foto y cuadro de texto miden EXACTAMENTE lo
-   mismo de alto. En celular se queda como arriba (foto 4:3 y texto debajo). */
-@media (min-width: 700px) {
-  .negocio {
-    align-items: stretch;    /* los dos lados se estiran al mismo alto (antes: center) */
-    min-height: 280px;       /* alto mínimo de cada fila: ESTE es el número para ajustar */
-  }
-  .negocio-imagen {
-    flex: 2 1 280px;         /* la foto toma 2 partes del ancho... */
-    position: relative;
-  }
-  .negocio-imagen img {
-    position: absolute;      /* la foto se acomoda al alto de la fila, no la define */
-    inset: 0;
-    height: 100%;
-    aspect-ratio: auto;
-  }
-  .negocio-texto {
-    flex: 3 1 320px;         /* ...y el texto 3 partes */
-    display: flex;
-    flex-direction: column;
-    justify-content: center; /* el texto queda centrado dentro del cuadro */
-  }
+.negocio-contacto {
+  display: flex;
+  flex-wrap: wrap;               /* si hay dos números, el segundo baja a otra línea */
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  font-weight: 700;
+  color: var(--amarillo);
 }
+.negocio-contacto a { color: #fff; white-space: nowrap; }   /* el número nunca se parte */
+.negocio-whatsapp img { width: 26px; height: 26px; display: block; }
 
 /* ---------- Página de cada sitio recreativo (sitio.html) ---------- */
 .sitio-subtitulo {
@@ -588,6 +615,23 @@ h2, h3 { font-family: var(--fuente-titulos); font-weight: 400; line-height: 1.05
   text-align: center;
 }
 .sitio-bloque { margin-top: 56px; }
+
+/* Botón "Volver" (arriba de la página de cada sitio) */
+.barra-volver { padding: 14px 0; }
+.boton-volver {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;              /* fácil de tocar con el dedo */
+  padding: 6px 18px;
+  border: 2px solid var(--dorado);
+  border-radius: 999px;
+  color: var(--verde);
+  font-weight: 600;
+  text-decoration: none;
+}
+.boton-volver:hover,
+.boton-volver:focus-visible { background: var(--verde); border-color: var(--verde); color: #fff; }
 
 /* Tarjetas de servicios: se acomodan solas, sin importar cuántas sean */
 .servicios-grid {
@@ -659,13 +703,37 @@ h2, h3 { font-family: var(--fuente-titulos); font-weight: 400; line-height: 1.05
   margin: 0 auto 6px;
 }
 
+/* Tablet: las tarjetas van de a dos y son angostas, así que el ícono
+   va arriba del texto para que el texto use todo el ancho */
+@media (min-width: 761px) and (max-width: 1100px) {
+  .servicio-cuerpo { flex-direction: column; gap: 10px; }
+  .servicio-cuerpo img { width: 130px; height: 96px; }
+}
 @media (max-width: 760px) {
   .servicios-grid { grid-template-columns: 1fr; }
   .servicio:last-child:nth-child(odd) { width: auto; }
   .servicio-cuerpo img { width: 84px; height: 84px; }
 }
+/* Celular pequeño: también ícono arriba y texto abajo */
+@media (max-width: 480px) {
+  .servicio-cuerpo { flex-direction: column; gap: 8px; }
+  .servicio-cuerpo img { width: 110px; height: 84px; }
+}
+/* Celular: sin íconos; el título queda entre dos líneas doradas.
+   En tablet y PC los íconos siguen a los lados. */
 @media (max-width: 560px) {
-  .intro-seccion { flex-direction: column; gap: 18px; }   /* ícono, título, ícono: uno bajo otro */
+  .intro-seccion .intro-icono { display: none; }
+  .intro-banda .intro-seccion { padding: 34px 0 30px; }
+  .intro-texto::before,
+  .intro-texto::after {
+    content: "";
+    display: block;
+    width: 70px;
+    height: 2px;
+    background: var(--dorado);
+    margin: 0 auto 12px;
+  }
+  .intro-texto::after { margin: 12px auto 0; }
 }
 
 /* ---------- Centros poblados ---------- */

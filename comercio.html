@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Comercio - El Dorado, Meta</title>
   <meta name="description" content="Apoya lo local: comercio y servicios de El Dorado, Meta.">
+  <link rel="icon" href="imagenes/logo.png" type="image/png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -46,10 +47,14 @@
     </section>
 
     <!-- ===== NEGOCIOS =====
-         Se generan solos desde comercio.js, alternando imagen/texto con
-         puro CSS (.negocio:nth-child(even)). Para agregar un negocio
-         nuevo, no se toca este HTML: se agrega el bloque en comercio.js. -->
-    <section class="contenedor" id="lista-comercio"></section>
+         Los botones de filtro y las tarjetas se generan solos con los datos
+         de la base de datos (api/negocios.php). Para agregar un negocio o una
+         categoría nueva no se toca este HTML: se registra en la base de datos.
+         Solo aparece el botón de las categorías que tienen al menos un negocio. -->
+    <section class="contenedor comercio">
+      <div class="filtros" id="filtros-comercio" role="group" aria-label="Filtrar negocios por categoría"></div>
+      <div class="comercio-grid" id="lista-comercio"></div>
+    </section>
 
   </main>
 
@@ -80,30 +85,92 @@
     </div>
 
     <div class="pie-creditos">
-      <p>Proyecto aplicado de Trabajo de Grado – Tecnología en Desarrollo de Software, UNAD</p>
-      <p>Edgar Santiago Fonseca Jimenez</p>
-      <p>© 2026 Todos los derechos reservados</p>
-      <p>Las imágenes y descripciones son de carácter informativo</p>
+      <p>© 2026 Alcaldía Municipal de El Dorado, Meta. Todos los derechos reservados.</p>
+      <p>Desarrollado por Edgar Santiago Fonseca Jiménez.</p>
+      <p>Algunas fotografías fueron retocadas digitalmente con ayuda de inteligencia artificial (luz, color y nitidez); los lugares que muestran son reales. Las ilustraciones de los sitios recreativos fueron generadas con inteligencia artificial.</p>
+      <p>La información de contacto y servicios puede cambiar; confírmala con cada establecimiento.</p>
     </div>
   </footer>
 
-  <!-- Primero los datos, luego el código que los usa, luego el comportamiento general -->
-  <script src="comercio.js"></script>
-  <script>
-    // Genera un bloque por negocio. El orden par/impar para alternar
-    // imagen/texto lo resuelve el CSS solo (.negocio:nth-child(even)).
-    document.getElementById("lista-comercio").innerHTML = negocios.map(n => `
-      <article class="negocio">
-        <div class="negocio-imagen">
-          <img src="imagenes/comercio/${n.imagen}" alt="${n.nombre}">
-        </div>
-        <div class="negocio-texto">
-          <h3>${n.nombre}</h3>
-          <p>${n.descripcion}</p>
-          <p class="negocio-direccion">Dirección: ${n.direccion}</p>
-        </div>
-      </article>`).join("");
-  </script>
+  <!-- script.js va PRIMERO: el código de abajo usa su función iniciarCarruseles(). -->
   <script src="script.js"></script>
+  <script>
+    const lista   = document.getElementById("lista-comercio");
+    const filtros = document.getElementById("filtros-comercio");
+
+    // Deja el teléfono solo con dígitos: "321 309 6008" -> "3213096008"
+    const soloDigitos = (numero) => String(numero).replace(/\D/g, "");
+
+    // Muestra el celular en bloques para que se lea fácil: "3213096008" -> "321 309 6008"
+    const formatoTelefono = (numero) => soloDigitos(numero).replace(/^(\d{3})(\d{3})(\d{4})$/, "$1 $2 $3");
+
+    // Arma el HTML de UNA tarjeta de negocio
+    function tarjetaNegocio(n) {
+      const foto = n.fotos.length
+        ? `<img src="imagenes/comercio/${n.carpeta}/${n.fotos[0]}" alt="${n.nombre}" loading="lazy">`
+        : "";
+
+      // Teléfonos: solo aparecen si el negocio los entregó (puede tener varios).
+      // Cada número abre la llamada; el ícono abre WhatsApp con el primero.
+      const contacto = n.telefonos.length
+        ? `<p class="negocio-contacto">
+             Contacto:
+             ${n.telefonos.map(t => `<a href="tel:+57${soloDigitos(t)}">${formatoTelefono(t)}</a>`).join(" · ")}
+             <a class="negocio-whatsapp" href="https://wa.me/57${soloDigitos(n.telefonos[0])}" target="_blank" rel="noopener">
+               <img src="imagenes/iconosRedes/whatsapp.png" alt="Escribir por WhatsApp">
+             </a>
+           </p>`
+        : "";
+
+      return `
+        <article class="negocio" data-categoria="${n.categoria}">
+          <div class="negocio-imagen">${foto}</div>
+          <div class="negocio-texto">
+            <p class="negocio-categoria">${n.categoria}</p>
+            <h3>${n.nombre}</h3>
+            <p>${n.descripcion}</p>
+            <p class="negocio-direccion">Dirección: ${n.direccion || "No registra"}</p>
+            ${contacto}
+          </div>
+        </article>`;
+    }
+
+    // Muestra solo los negocios de la categoría elegida ("" = todos)
+    function filtrar(categoria) {
+      lista.querySelectorAll(".negocio").forEach(tarjeta => {
+        tarjeta.hidden = categoria !== "" && tarjeta.dataset.categoria !== categoria;
+      });
+      filtros.querySelectorAll("button").forEach(boton => {
+        boton.setAttribute("aria-pressed", boton.dataset.categoria === categoria);
+      });
+    }
+
+    fetch("api/negocios.php")
+      .then(res => {
+        if (!res.ok) throw new Error("Respuesta " + res.status);
+        return res.json();
+      })
+      .then(negocios => {
+        // Categorías que tienen al menos un negocio, sin repetir y con su cantidad
+        const conteo = {};
+        negocios.forEach(n => { conteo[n.categoria] = (conteo[n.categoria] || 0) + 1; });
+
+        filtros.innerHTML =
+          `<button type="button" data-categoria="" aria-pressed="true">Todos (${negocios.length})</button>` +
+          Object.keys(conteo).map(c =>
+            `<button type="button" data-categoria="${c}" aria-pressed="false">${c} (${conteo[c]})</button>`
+          ).join("");
+
+        lista.innerHTML = negocios.map(tarjetaNegocio).join("");
+
+        filtros.addEventListener("click", (e) => {
+          const boton = e.target.closest("button");
+          if (boton) filtrar(boton.dataset.categoria);
+        });
+      })
+      .catch(() => {
+        lista.innerHTML = `<p class="sitio-descripcion">No pudimos cargar los negocios en este momento. Intenta de nuevo más tarde.</p>`;
+      });
+  </script>
 </body>
 </html>
